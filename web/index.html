@@ -17,6 +17,10 @@
 	@media (pointer: coarse) and (orientation: portrait) { #screen { aspect-ratio: 3 / 4; } }
 	table { border-collapse: collapse; }
 	td, th { padding: .15rem .8rem .15rem 0; text-align: left; }
+	/* In the frame of a game site (tools/itch.sh): the game alone, in all of it */
+	.embed body { max-width: none; padding: 0; overflow: hidden; }
+	.embed body > :not(#screen) { display: none; }
+	.embed #screen { height: 100vh; aspect-ratio: auto; }
 	.small { font-size: .85rem; color: #8b93ad; }
 </style>
 </head>

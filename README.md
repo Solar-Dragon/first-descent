@@ -128,6 +128,8 @@ as the floppy of an A1200 in its window.
 
 ## In a web browser
 
+Play it at <https://solardragongames.itch.io/first-descent>.
+
 After cloning, one command plays the game in the browser:
 
     ./run-web.sh
@@ -140,6 +142,10 @@ newly built floppy.
 To put the game on a web site, copy the whole content of `build/web/` (about
 11 MB, made by `run-web.sh` or `tools/web.sh`) into any of its directories. They
 are plain files: the server needs no PHP, no database and no special settings.
+
+On itch.io, `tools/itch.sh upload` publishes the browser version and the Amiga
+files with [butler](https://itch.io/docs/butler/); without the word it only shows
+what it would upload.
 
 Press the start button on the page; PRESS FIRE comes in about a minute. The keys
 differ from the Amiga's:
