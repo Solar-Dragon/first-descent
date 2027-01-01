@@ -126,6 +126,32 @@ If the emulator is an AppImage or lies elsewhere, name it:
 A Flatpak is not found by the script: add `build/release/FirstDescent-1.0.adf`
 as the floppy of an A1200 in its window.
 
+## In a web browser
+
+After cloning, one command plays the game in the browser:
+
+    ./run-web.sh
+
+It needs only Python 3: nothing is built or downloaded, the finished floppy and
+the emulator (EmulatorJS 4.2.3 with PUAE and the AROS replacement ROM, no
+Kickstart) are in `web/`. Ctrl+C ends it. After `tools/release.sh` it plays the
+newly built floppy.
+
+To put the game on a web site, copy the whole content of `build/web/` (about
+11 MB, made by `run-web.sh` or `tools/web.sh`) into any of its directories. They
+are plain files: the server needs no PHP, no database and no special settings.
+
+Press the start button on the page; PRESS FIRE comes in about a minute. The keys
+differ from the Amiga's:
+
+| | Keyboard | Gamepad, touch screen |
+|---|---|---|
+| fly, faster, slower | cursor keys | direction pad |
+| shoot (hold), start | X | fire button |
+| pause | Enter | Start |
+
+Best scores are lost when the page is reloaded.
+
 ## From a hard disk
 
 Unpack `build/release/FirstDescent-1.0.zip` on the Amiga and double click the
@@ -145,4 +171,8 @@ The code is under the [Mozilla Public License 2.0](LICENSE). The graphics,
 music, sounds and texts, and the names First Descent and Cyber Siege, are
 (c) Solar Dragon, all rights reserved.
 
-ACE is a submodule under its own licence (MPL 2.0).
+ACE is a submodule under its own licence (MPL 2.0). `web/data/` is an unchanged
+copy of [EmulatorJS 4.2.3](https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3)
+(GPLv3) with the [PUAE core](https://github.com/libretro/libretro-uae) (GPLv2),
+which has the ROM of the [AROS project](https://github.com/aros-development-team/AROS)
+(AROS Public License) built in.

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>First Descent</title>
+<style>
+	html { color-scheme: dark; }
+	body { margin: 0 auto; max-width: 52rem; padding: 1rem; background: #05060d;
+		color: #cdd3e6; font: 16px/1.5 system-ui, sans-serif; }
+	h1 { margin: 0 0 .5rem; color: #6ee7ff; letter-spacing: .15em; }
+	h2 { font-size: 1.1rem; color: #6ee7ff; }
+	a { color: #9db8ff; }
+	/* 4:3, as a PAL picture on a monitor */
+	#screen { width: 100%; aspect-ratio: 4 / 3; background: #000; }
+	/* Room for the touch controls beside the picture on a phone */
+	@media (pointer: coarse) and (orientation: portrait) { #screen { aspect-ratio: 3 / 4; } }
+	table { border-collapse: collapse; }
+	td, th { padding: .15rem .8rem .15rem 0; text-align: left; }
+	.small { font-size: .85rem; color: #8b93ad; }
+</style>
+</head>
+<body>
+<h1>FIRST DESCENT</h1>
+<p>A vertical shooter for the Amiga 1200, by Solar Dragon, played here in an emulator.</p>
+<div id="screen"><div id="game"></div></div>
+<p class="small">Press the start button and wait: the Amiga boots from its floppy, and after
+about a minute LOADING changes to PRESS FIRE.
+Best scores are not kept: reloading the page empties the table.</p>
+
+<h2>Controls</h2>
+<table>
+	<tr><th></th><th>Keyboard</th><th>Gamepad, touch screen</th></tr>
+	<tr><td>fly left and right</td><td>cursor left, right</td><td>direction pad</td></tr>
+	<tr><td>faster, slower</td><td>cursor up, down</td><td>direction pad</td></tr>
+	<tr><td>shoot (hold), start</td><td>X</td><td>fire button</td></tr>
+	<tr><td>pause</td><td>Enter</td><td>Start</td></tr>
+</table>
+
+<h2>Download</h2>
+<ul>
+	<li><a href="FirstDescent-@VERSION@.adf" download>Bootable floppy image (ADF)</a> for an Amiga 1200 or an emulator</li>
+	<li><a href="FirstDescent-@VERSION@.zip" download>Archive for a hard disk (ZIP)</a></li>
+</ul>
+
+<h2>Licences</h2>
+<p class="small">First Descent: code under the Mozilla Public License 2.0; graphics, music,
+sounds, texts and the names First Descent and Cyber Siege (c) Solar Dragon, all rights
+reserved. Built with <a href="https://github.com/AmigaPorts/ACE">ACE</a> (MPL 2.0).</p>
+<p class="small">The emulator is <a href="https://github.com/EmulatorJS/EmulatorJS/tree/v4.2.3">EmulatorJS 4.2.3</a>
+(GPLv3) with <a href="https://github.com/EmulatorJS/RetroArch">RetroArch</a> (GPLv3) and the
+<a href="https://github.com/libretro/libretro-uae">PUAE core</a> (GPLv2). No Commodore Kickstart
+is used or included: the core has the replacement ROM of the
+<a href="https://github.com/aros-development-team/AROS">AROS project</a>
+(<a href="https://aros.sourceforge.io/license.html">AROS Public License</a>) built in.</p>
+
+<script>
+	/* No Kickstart is supplied, the PUAE core uses its built-in AROS ROM. */
+	EJS_player = "#game";
+	EJS_core = "amiga";
+	EJS_gameName = "First Descent";
+	EJS_gameUrl = "FirstDescent-@VERSION@.adf";
+	EJS_pathtodata = "data/";
+	EJS_language = "en-US";
+	/* Only what the game uses: the stick, fire and pause. */
+	EJS_VirtualGamepadSettings = [
+		{type: "dpad", location: "left", left: "50%", right: "50%", joystickInput: false,
+			inputValues: [4, 5, 6, 7]},
+		{type: "button", id: "b", text: "Fire", location: "right", left: 40, top: 40, fontSize: 20,
+			bold: true, input_value: 0},
+		{type: "button", id: "start", text: "Start", location: "center", left: 60,
+			fontSize: 15, block: true, input_value: 3},
+	];
+	/* With local storage on, the first run applies the options only after boot. */
+	EJS_disableLocalStorage = true;
+	/* A1200 in PUAE has fast RAM; on AROS the game does not start with 2 MB only. */
+	EJS_defaultOptions = {
+		puae_model: "A1200",
+		puae_kickstart: "aros",
+		puae_video_standard: "PAL",
+		puae_floppy_speed: "0",
+		/* The keyboard does not reach the Amiga: Start (Enter) presses P, pause. */
+		puae_mapper_start: "RETROK_p",
+	};
+</script>
+<script src="data/loader.js"></script>
+</body>
+</html>
