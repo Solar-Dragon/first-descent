@@ -1,0 +1,20 @@
+__pycache__/
+*.o
+/build*/
+/tests/test_tunnel
+/tests/test_waves
+/tests/test_capsule
+*.log
+# Previews and intermediate renders, the scripts in design/ make them again
+/design/music/*.mp3
+/design/gameover/render/
+/tests/test_boss
+/tests/test_gate
+/tests/test_world
+/tests/test_scores
+/tests/test_turret
+/tests/test_amika
+/tests/test_pause
+/tests/test_cells
+/tests/test_story
+/tests/test_lzss
